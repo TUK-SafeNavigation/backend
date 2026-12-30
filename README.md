@@ -1,132 +1,84 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# 안심길 백엔드
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+출발지와 도착지를 주면, 후보 길 가운데 우회 한도 안에서 목표 안심 점수를 넘는 가장 빠른 길을 추천한다.
+지금은 시흥시와 안산시의 걷는 길만 다룬다.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## 준비물
 
-## Description
+- Node.js 22 이상
+- Docker Desktop
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
-
-## Project setup
+## 처음 한 번
 
 ```bash
-$ npm install
+npm install
+copy .env.example .env      # 맥은 cp .env.example .env
+docker compose up -d        # DB 켜기
+npm run db:setup            # 표 만들기, 데이터 넣기, 점수 계산 (1분 안팎)
 ```
 
-## Compile and run the project
+## 켜기
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+npm run start:dev
 ```
 
-## Run tests
+브라우저에서 http://localhost:3000 을 열면 지도에서 길을 찾아볼 수 있다.
+
+## API
+
+| 번호 | 주소 | 하는 일 |
+|---|---|---|
+| API22 | `GET /api/v1/facilities?bbox=126.735,37.345,126.750,37.355&types=POLICE,FIRE` | 지도 범위 안의 시설 |
+| API23 | `POST /api/v1/route-searches` | 추천 길, 빠른 길, 다른 길 |
+| (데모 화면 전용) | `POST /api/v1/demo/score-basis` | 구간 점수에 들어간 시설과 그 범위 |
+
+```json
+{ "origin": { "lng": 126.7427, "lat": 37.3516 }, "destination": { "lng": 126.7540, "lat": 37.3441 }, "targetScore": 30, "maxExtraTimeSeconds": 300 }
+```
+
+## 폴더
+
+| 폴더 | 담은 것 |
+|---|---|
+| `data/` | 정제 데이터. 원본 파일 목록은 `manifest.json` |
+| `db/sql/` | 표, 데이터 넣기, 안심 점수, 길찾기 함수 |
+| `src/facilities/` | API22 시설 조회 |
+| `src/route-searches/` | API23 경로 검색. 추천 규칙은 `pick-routes.ts` |
+| `src/demo/` | 지도 화면에서 점수 계산 범위를 보여 줄 때만 쓰는 API |
+| `src/common/`, `src/database/` | 오류 모양, 요청 번호, DB 연결 |
+| `public/` | 결과를 확인하는 지도 화면 |
+
+## 시험
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+npm test              # 추천 규칙
+npm run db:test       # 점수 계산, 도로 연결, A*와 다익스트라 비교 (DB가 켜져 있어야 한다)
+npm run test:e2e      # API (DB가 켜져 있어야 한다)
 ```
 
-## Deployment
+## 안심 점수
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+도로 구간에 10m마다 점을 찍고, 시설마다 닿는 점의 비율에 만점을 곱해 더한다. 비중과 거리는 시험값이다.
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+| 시설 | 만점 | 닿는 거리 |
+|---|---|---|
+| CCTV | 70 | 30m (차도용이거나 방향을 모르면 절반만 인정) |
+| 방범벨 | 15 | 50m |
+| 경찰서·지구대·파출소 | 10 | 300m |
+| 소방서·119안전센터 | 5 | 300m |
+| 보안등 | 추후 추가 예정 | |
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
+바꾸려면 `db/sql/03_score.sql` 아래쪽의 `score_item`을 고치고 `npm run db:setup`을 다시 실행한다. 공식을 바꾸면 이름(`version`)도 바꾼다.
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+### 보안등 넣기 (좌표가 있는 자료를 받은 뒤)
 
-## Observability
+1. `data/facility.csv`에 `type`이 `SECURITY_LIGHT`인 줄을 넣는다. 위도와 경도가 있어야 한다.
+2. `db/sql/03_score.sql`의 `score_item`에 `SECURITY_LIGHT` 줄을 더하고, 다른 비중을 줄여 합을 1로 맞춘다.
+3. `src/facilities/facilities.schemas.ts`의 `FACILITY_TYPES`에 `'SECURITY_LIGHT'`를 더한다.
+4. `public/map.js`에서 보안등을 `PLANNED`에서 `TYPE`으로 옮긴다.
+5. `npm run db:setup`을 실행한다.
 
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
+## 출처
 
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
-
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
-
-To add it to this project, run this and approve the code it prints at [observe.nestjs.com/link](https://observe.nestjs.com/link) - signing up for free if you have no account:
-
-```bash
-$ npx @nestjs/observe link
-```
-
-It installs `@nestjs/observe`, wires it into `AppModule` and `main.ts`, and writes the app key and secret into `.env`, which every `nest start` script (`start`, `start:dev`, `start:debug`) then loads. In production, set `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment instead.
-
-Or do it by hand:
-
-```bash
-$ npm install @nestjs/observe
-```
-
-Then follow the [setup guide](https://docs.nestjs.com/observability/sdk) - it takes a single import and an app key.
-
-The free plan needs no payment details and covers 300,000 events a month. You can also browse the [live demo](https://www.observe-demo.nestjs.com/dashboard) first - the whole dashboard over a busy service's data, with nothing to install.
-
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observe](https://observe.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+도로: © OpenStreetMap contributors, ODbL 1.0. 시설: 공공데이터포털(파일마다 `data/manifest.json`에 적음).

@@ -1,0 +1,108 @@
+{
+  "version": "2026-12-30",
+  "area": [
+    "시흥시",
+    "안산시"
+  ],
+  "license": {
+    "road": "© OpenStreetMap contributors, ODbL 1.0",
+    "facilities": "공공데이터포털. 파일마다 이용허락범위 확인 필요"
+  },
+  "roadReferenceDate": "2026-12-23",
+  "counts": {
+    "CCTV": {
+      "시흥시": 2132,
+      "안산시": 2832
+    },
+    "EMERGENCY_BELL": {
+      "시흥시": 123,
+      "안산시": 2533
+    },
+    "POLICE": {
+      "시흥시": 13,
+      "안산시": 24
+    },
+    "FIRE": {
+      "시흥시": 6,
+      "안산시": 12
+    }
+  },
+  "road": {
+    "nodes": 37618,
+    "edges": 52114
+  },
+  "mergedCctvRows": 72,
+  "excludedRows": 2413,
+  "files": [
+    {
+      "file": "119안전센터_전국.csv",
+      "title": "소방청_119안전센터 주소 및 전화번호",
+      "sha256": "59b705d9e1338e0022dda9887d4db2a25bdb1f1b62b5b4575dd4ec41f48860b5",
+      "usedRows": 5,
+      "excludedRows": 0
+    },
+    {
+      "file": "CCTV정보_경기도.csv",
+      "title": "CCTV정보 (경기도)",
+      "sha256": "3b8919d30fa5a208784904c9862abf1df47370c5e3a426325b0a58c0f4ee8fe8",
+      "usedRows": 5036,
+      "excludedRows": 0
+    },
+    {
+      "file": "경찰_지도좌표.csv",
+      "title": "경찰_지도좌표",
+      "sha256": "d2be7138449c6632b7dcb2c1b901a2426d7f134a3ad35e788e1f3932505b1ca6",
+      "usedRows": null,
+      "excludedRows": null
+    },
+    {
+      "file": "경찰서_전국.csv",
+      "title": "경찰청_전국 경찰서 명칭 및 주소",
+      "sha256": "313864932f69db484b8fbf79bb2ccda678588e824025bd53785f7b01c4999cf8",
+      "usedRows": 3,
+      "excludedRows": 0
+    },
+    {
+      "file": "도로_OSM_20261223.osm.gz",
+      "title": "도로_OSM_20261223.osm",
+      "sha256": "960538c8a3864d5c21396f33037a43b613a6f7dc42d6c8ff3a371c7e4ba15c9a",
+      "usedRows": null,
+      "excludedRows": null
+    },
+    {
+      "file": "비상벨_시흥도시공사.csv",
+      "title": "시흥도시공사 안전비상벨 위치정보",
+      "sha256": "03c3b0bee1bfabade3d084fb263a2a94732315c98e68815c446cf52487a33cca",
+      "usedRows": 60,
+      "excludedRows": 2
+    },
+    {
+      "file": "소방서_전국.csv",
+      "title": "소방청_전국소방서 좌표현황",
+      "sha256": "b65a8bb8e2197f8999384c259c9154247f2d537a10604f9e24d19b1244bb89b7",
+      "usedRows": 13,
+      "excludedRows": 2
+    },
+    {
+      "file": "안심벨_안산시.csv",
+      "title": "경기도 안산시 안심벨 정보",
+      "sha256": "a61205ac5f0f2a730bcc57640b49c90893ceafc642d1d129e2c22c0fe487f12e",
+      "usedRows": 51,
+      "excludedRows": 2407
+    },
+    {
+      "file": "안전비상벨위치정보_경기도.csv",
+      "title": "안전비상벨위치정보 (경기도)",
+      "sha256": "c4cf43506fb16c7561c02def9277a870a1fccdd864bdad84208b3bca2ff749f7",
+      "usedRows": 2545,
+      "excludedRows": 2
+    },
+    {
+      "file": "지구대파출소_전국.csv",
+      "title": "경찰청_전국 지구대 파출소 주소 현황",
+      "sha256": "474ee3947eb4fec24ae73f1daa0824a3f9d493b5b3c5a8208cde6ef948ba3519",
+      "usedRows": 34,
+      "excludedRows": 0
+    }
+  ]
+}

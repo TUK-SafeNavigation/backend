@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>안심길 경로 확인</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="panel">
+    <h1>안심길 경로 확인</h1>
+    <p id="guide" class="sub"></p>
+    <div class="bar">
+      <select id="example" aria-label="예시 경로">
+        <option value="">예시 경로 고르기</option>
+        <option value="126.7427,37.3516,126.7540,37.3441">정왕역 → 큰솔공원</option>
+        <option value="126.7336,37.3402,126.7540,37.3441">한국공학대 → 큰솔공원</option>
+        <option value="126.7427,37.3516,126.7336,37.3402">정왕역 → 한국공학대</option>
+        <option value="126.8720,37.2950,126.8536,37.3098">본오동 → 한대앞역</option>
+        <option value="126.8665,37.3028,126.8615,37.3170">상록수역 → 성호공원 근처</option>
+      </select>
+      <button id="clear" type="button">지우기</button>
+    </div>
+    <label class="slider"><span>목표 안심 점수</span><output id="targetText"></output>
+      <input id="target" type="range" min="0" max="100" step="5" value="30"></label>
+    <label class="slider"><span>더 걸려도 되는 시간</span><output id="extraText"></output>
+      <input id="extra" type="range" min="0" max="15" step="1" value="5"></label>
+    <p id="message" class="sub" role="status"></p>
+    <div id="routes"></div>
+
+    <section id="segment" hidden>
+      <h2>점수 계산</h2>
+      <div id="segmentDetail"></div>
+      <label class="check"><input id="showAll" type="checkbox">고른 길 전체에 범위 표시</label>
+      <p id="basisError" class="sub"></p>
+    </section>
+
+    <section>
+      <h2>주변 시설</h2>
+      <div id="types"></div>
+      <p class="sub">시흥시 방범벨은 공원·주차장·공공건물 것만 있습니다. 길가 방범벨은 아직 자료가 없습니다.</p>
+      <p id="facilityNote" class="sub"></p>
+    </section>
+    <p id="version" class="sub"></p>
+  </main>
+  <div id="map"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="map.js"></script>
+</body>
+</html>
